@@ -1,0 +1,15 @@
+PERBAIKAN ADMIN VERCEL
+
+Perubahan:
+1. API sekarang menormalkan path request supaya router tetap menerima /api/... walaupun adapter serverless meneruskan path relatif.
+2. Pembacaan JSON mendukung req.body yang sudah diparse oleh Vercel. Sebelumnya backend hanya menunggu event stream; akibatnya request PATCH/POST dari tombol admin dapat gagal walaupun endpoint dan database tersedia.
+3. Pembacaan upload biner juga mendukung Buffer yang sudah disediakan runtime.
+
+Cara memasang:
+1. Ekstrak ZIP ini, lalu gunakan folder project hasil ekstrak sebagai project Arunika Bakery.
+2. Buka terminal pada folder project dan jalankan: npm install
+3. Pastikan Environment Variables Vercel untuk project yang sama tetap berisi DATABASE_URL dan ADMIN_TOKEN pada Production.
+4. Jalankan: npm run build
+5. Deploy ulang: vercel --prod
+
+Setelah deploy, buka /admin dan uji memuat daftar pesanan, lalu tombol Diproses / Siap diambil / Selesai / Batal.
