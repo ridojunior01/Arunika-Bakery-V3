@@ -1,0 +1,21 @@
+# Deploy ke Vercel (admin + Neon)
+
+## Vercel settings
+- Root Directory: pilih folder `RONADRAAD 2` setelah ZIP diekstrak.
+- Framework Preset: Vite (atau Other).
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Install Command: `npm install`
+
+## Environment Variables (Production, dan Preview bila digunakan)
+- `DATABASE_URL`: connection string Neon PostgreSQL.
+- `ADMIN_PASSWORD`: password untuk masuk halaman `/admin` (opsional jika login memakai token).
+- `ADMIN_TOKEN`: token rahasia untuk mengamankan API admin; wajib.
+
+Di halaman `/admin`, masuk menggunakan `ADMIN_PASSWORD` ATAU `ADMIN_TOKEN`. Tidak perlu email. API akan mengembalikan `ADMIN_TOKEN` sebagai sesi admin. Setelah mengubah Environment Variables, lakukan Redeploy agar nilai baru aktif. Jangan mengetik tanda kutip di sekitar nilainya.
+
+Pastikan `DATABASE_URL`, `ADMIN_PASSWORD`, dan `ADMIN_TOKEN` diisi pada scope Production yang sesuai. `vercel.json` mengarahkan halaman frontend ke `index.html` tanpa mengalihkan rute `/api/*`.
+
+PENGECEKAN API:
+Buka https://DOMAIN-WEBSITE/api/health. Jika API aktif, akan muncul JSON dengan ok: true.
+Pastikan ADMIN_TOKEN dan DATABASE_URL diatur pada Vercel Project Settings > Environment Variables, lalu redeploy.

@@ -1,0 +1,18 @@
+PANDUAN DEPLOY ADMIN RONA DRAAD KE VERCEL
+
+1. Import folder proyek ini ke Vercel (framework Vite).
+2. Di Project Settings > Environment Variables, tambahkan:
+   - ADMIN_TOKEN = token acak panjang (WAJIB)
+   - ADMIN_PASSWORD = password admin (OPSIONAL; jika kosong, login memakai ADMIN_TOKEN)
+   - DATABASE_URL = connection string Neon PostgreSQL (WAJIB)
+3. Aktifkan variabel untuk Production (dan Preview bila diperlukan), lalu Redeploy.
+4. Buka https://domain-ronadraad-anda/admin dan masukkan ADMIN_PASSWORD atau ADMIN_TOKEN.
+5. Pastikan database Neon dapat diakses. Tabel orders dibuat otomatis oleh API saat diperlukan.
+
+Jangan mengunggah file .env.local berisi kredensial ke repositori publik. Jangan gunakan nilai contoh; buat token baru yang kuat.
+
+API admin: POST /api/admin-login, GET/PATCH /api/admin-orders. API orders: GET/POST /api/orders.
+
+PENGECEKAN API:
+Buka https://DOMAIN-WEBSITE/api/health. Jika API aktif, akan muncul JSON dengan ok: true.
+Pastikan ADMIN_TOKEN dan DATABASE_URL diatur pada Vercel Project Settings > Environment Variables, lalu redeploy.

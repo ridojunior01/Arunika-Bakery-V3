@@ -1,12 +1,3 @@
-/*
- * ======================================================================
- * KATEGORI : PENGATURAN PROYEK
- * FILE     : .eslintrc.cjs
- * ISI      : Aturan pemeriksa gaya kode (lint).
- * UBAH DI SINI KALAU : hampir tidak pernah
- * ======================================================================
- */
-
 module.exports = {
   root: true,
   env: { browser: true, es2020: true },
