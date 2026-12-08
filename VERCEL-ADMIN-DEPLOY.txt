@@ -1,21 +1,19 @@
-# Deploy ke Vercel (admin + Neon)
+PANDUAN DEPLOY ADMIN RONA DRAAD (VERCEL)
 
-## Vercel settings
-- Root Directory: pilih folder `RONADRAAD 2` setelah ZIP diekstrak.
-- Framework Preset: Vite (atau Other).
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Install Command: `npm install`
+1. Di Vercel, pastikan Root Directory menunjuk ke folder proyek yang berisi package.json, api/, src/, dan vercel.json (folder "RONADRAAD 2" jika ZIP diekstrak utuh).
+2. Framework Preset: Vite. Build Command: npm run build. Output Directory: dist. Install Command: npm install.
+3. Project Settings > Environment Variables, tambahkan untuk Production:
+   - ADMIN_TOKEN = token rahasia acak yang panjang (WAJIB).
+   - ADMIN_PASSWORD = password login pilihan (OPSIONAL; jika kosong, masukkan ADMIN_TOKEN di halaman login).
+   - DATABASE_URL = connection string PostgreSQL Neon (WAJIB untuk daftar pesanan).
+4. Simpan variabel lalu lakukan Redeploy. Variabel baru tidak aktif pada deployment lama.
+5. Tes https://DOMAIN-ANDA/api/health. Hasil harus JSON dengan ok:true, adminTokenConfigured:true, dan databaseConfigured:true.
+6. Buka https://DOMAIN-ANDA/admin. Login menggunakan ADMIN_PASSWORD atau ADMIN_TOKEN.
 
-## Environment Variables (Production, dan Preview bila digunakan)
-- `DATABASE_URL`: connection string Neon PostgreSQL.
-- `ADMIN_PASSWORD`: password untuk masuk halaman `/admin` (opsional jika login memakai token).
-- `ADMIN_TOKEN`: token rahasia untuk mengamankan API admin; wajib.
-
-Di halaman `/admin`, masuk menggunakan `ADMIN_PASSWORD` ATAU `ADMIN_TOKEN`. Tidak perlu email. API akan mengembalikan `ADMIN_TOKEN` sebagai sesi admin. Setelah mengubah Environment Variables, lakukan Redeploy agar nilai baru aktif. Jangan mengetik tanda kutip di sekitar nilainya.
-
-Pastikan `DATABASE_URL`, `ADMIN_PASSWORD`, dan `ADMIN_TOKEN` diisi pada scope Production yang sesuai. `vercel.json` mengarahkan halaman frontend ke `index.html` tanpa mengalihkan rute `/api/*`.
-
-PENGECEKAN API:
-Buka https://DOMAIN-WEBSITE/api/health. Jika API aktif, akan muncul JSON dengan ok: true.
-Pastikan ADMIN_TOKEN dan DATABASE_URL diatur pada Vercel Project Settings > Environment Variables, lalu redeploy.
+PENTING:
+- Jangan isi ADMIN_TOKEN atau ADMIN_PASSWORD dengan awalan/akhiran tanda kutip.
+- Jangan gunakan VITE_ADMIN_TOKEN. Rahasia admin harus tetap berada di server.
+- Jika /api/health menghasilkan 404, deployment kemungkinan memakai Root Directory yang salah atau fungsi API tidak ikut ter-deploy.
+- Jika /api/admin-login menghasilkan 503, ADMIN_TOKEN belum tersedia pada Environment scope deployment itu.
+- Jika daftar pesanan gagal, periksa DATABASE_URL dan log Function api/admin-orders.
+- Log fungsi dapat dilihat dari Vercel > Project > Deployments > pilih deployment > Functions/Logs.
